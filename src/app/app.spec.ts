@@ -1,23 +1,32 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { Routes } from '@angular/router';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
-  });
+import { MhBravoOchanteRegistrarComponente } from './components/mh-bravo-ochante-registrar-componente/mh-bravo-ochante-registrar-componente';
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+import { MhBravoOchanteConsultaComponente } from './components/mh-bravo-ochante-consulta-componente/mh-bravo-ochante-consulta-componente';
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, front_bravo_marycielo');
-  });
-});
+import { MhBravoOchanteReporteComponente } from './components/mh-bravo-ochante-reporte-componente/mh-bravo-ochante-reporte-componente';
+
+export const routes: Routes = [
+
+  {
+    path: 'bravo/registrar',
+    component: MhBravoOchanteRegistrarComponente
+  },
+
+  {
+    path: 'bravo/consulta',
+    component: MhBravoOchanteConsultaComponente
+  },
+
+  {
+    path: 'bravo/reporte',
+    component: MhBravoOchanteReporteComponente
+  },
+
+  {
+    path: '',
+    redirectTo: 'bravo/registrar',
+    pathMatch: 'full'
+  }
+
+];

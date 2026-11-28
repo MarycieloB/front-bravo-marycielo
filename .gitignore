@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Proyecto de referencia del profesor
+/angular-upc-frontend-2026/

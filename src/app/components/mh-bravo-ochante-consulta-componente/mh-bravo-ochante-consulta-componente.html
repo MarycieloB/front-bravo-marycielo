@@ -1,0 +1,108 @@
+<div class="container">
+
+  <mat-toolbar color="primary">
+    Consulta de Especialidades Médicas
+  </mat-toolbar>
+
+  <div class="filtros">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Doctor</mat-label>
+
+      <mat-select [(ngModel)]="idDoctor">
+
+        <mat-option [value]="0">Todos</mat-option>
+
+        @for (doctor of doctores(); track doctor.idUsuario) {
+          <mat-option [value]="doctor.idUsuario">
+            {{ doctor.nombreCompleto }}
+          </mat-option>
+        }
+
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo de Especialidad</mat-label>
+
+      <mat-select [(ngModel)]="idTipo">
+
+        <mat-option [value]="0">Todas</mat-option>
+
+        @for (tipo of especialidades(); track tipo.idDataCatalogo) {
+          <mat-option [value]="tipo.idDataCatalogo">
+            {{ tipo.descripcion }}
+          </mat-option>
+        }
+
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary"
+            (click)="consultar()">
+      BUSCAR
+    </button>
+
+    <button mat-stroked-button
+            (click)="limpiar()">
+      LIMPIAR
+    </button>
+
+  </div>
+
+  <p>{{ mensaje() }}</p>
+
+  <div class="tabla">
+
+    <table mat-table [dataSource]="resultados()"
+           class="mat-elevation-z2">
+
+      <ng-container matColumnDef="idEspecialidad">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let fila">
+          {{ fila.idEspecialidad }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="doctor">
+        <th mat-header-cell *matHeaderCellDef>Doctor</th>
+        <td mat-cell *matCellDef="let fila">
+          {{ fila.doctor }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="especialidad">
+        <th mat-header-cell *matHeaderCellDef>Especialidad</th>
+        <td mat-cell *matCellDef="let fila">
+          {{ fila.especialidad }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="colegiatura">
+        <th mat-header-cell *matHeaderCellDef>Colegiatura</th>
+        <td mat-cell *matCellDef="let fila">
+          {{ fila.colegiatura || 'Sin colegiatura' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let fila">
+          {{ fila.estado === '1' ? 'Activo' :
+             fila.estado === '0' ? 'Inactivo' : fila.estado }}
+        </td>
+      </ng-container>
+
+      <tr mat-header-row
+          *matHeaderRowDef="displayedColumns">
+      </tr>
+
+      <tr mat-row
+          *matRowDef="let row; columns: displayedColumns;">
+      </tr>
+
+    </table>
+
+  </div>
+
+</div>

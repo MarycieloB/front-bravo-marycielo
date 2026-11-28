@@ -1,0 +1,41 @@
+<div class="container">
+
+  <mat-toolbar color="primary">
+    Reportes de Especialidades Médicas
+  </mat-toolbar>
+
+  <p>{{ mensaje() }}</p>
+
+  <mat-card class="resumen">
+
+    <h3>Total de registros</h3>
+
+    <h1>{{ total() }}</h1>
+
+  </mat-card>
+
+  <div class="reportes">
+
+    <mat-card class="tarjeta">
+
+      <h3>Cantidad por Tipo de Especialidad</h3>
+
+      <div class="grafico">
+        <canvas #graficoEspecialidad></canvas>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="tarjeta">
+
+      <h3>Distribución por Estado</h3>
+
+      <div class="grafico">
+        <canvas #graficoEstado></canvas>
+      </div>
+
+    </mat-card>
+
+  </div>
+
+</div>

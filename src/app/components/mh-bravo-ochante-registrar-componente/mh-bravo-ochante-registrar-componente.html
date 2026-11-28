@@ -1,0 +1,195 @@
+<div class="container">
+
+  <mat-toolbar color="primary" class="toolbar">
+
+    <mat-icon>medical_services</mat-icon>
+
+    <span>
+      REGISTRAR ESPECIALIDAD MÉDICA
+    </span>
+
+  </mat-toolbar>
+
+
+  <mat-card class="card">
+
+    <mat-card-content>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="registrar()">
+
+
+        <!-- DOCTOR -->
+
+        <mat-form-field
+          appearance="outline"
+          class="campo">
+
+          <mat-label>Doctor</mat-label>
+
+          <mat-select
+            formControlName="doctor">
+
+            <mat-option
+              *ngFor="let doctor of doctores"
+              [value]="doctor.idUsuario">
+
+              {{ doctor.nombreCompleto }}
+
+            </mat-option>
+
+          </mat-select>
+
+          <mat-error
+            *ngIf="
+              formulario.get('doctor')?.hasError('required')
+            ">
+
+            Seleccione un doctor.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- TIPO DE ESPECIALIDAD -->
+
+        <mat-form-field
+          appearance="outline"
+          class="campo">
+
+          <mat-label>
+            Tipo de Especialidad
+          </mat-label>
+
+          <mat-select
+            formControlName="especialidadTipo">
+
+            <mat-option
+              *ngFor="
+                let especialidad
+                of especialidadesTipo
+              "
+              [value]="especialidad.idDataCatalogo">
+
+              {{ especialidad.descripcion }}
+
+            </mat-option>
+
+          </mat-select>
+
+          <mat-error
+            *ngIf="
+              formulario
+                .get('especialidadTipo')
+                ?.hasError('required')
+            ">
+
+            Seleccione una especialidad.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- COLEGIATURA -->
+
+        <mat-form-field
+          appearance="outline"
+          class="campo">
+
+          <mat-label>
+            Colegiatura
+          </mat-label>
+
+          <input
+            matInput
+            type="text"
+            formControlName="colegiatura"
+            maxlength="45"
+            placeholder="Ejemplo: CMP-58492">
+
+          <mat-hint align="end">
+
+            {{
+              formulario
+                .get('colegiatura')
+                ?.value?.length || 0
+            }}/45
+
+          </mat-hint>
+
+          <mat-error
+            *ngIf="
+              formulario
+                .get('colegiatura')
+                ?.hasError('maxlength')
+            ">
+
+            Máximo 45 caracteres.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- MENSAJE ÉXITO -->
+
+        <div
+          *ngIf="mensajeExito"
+          class="mensaje exito">
+
+          {{ mensajeExito }}
+
+        </div>
+
+
+        <!-- MENSAJE ERROR -->
+
+        <div
+          *ngIf="mensajeError"
+          class="mensaje error">
+
+          {{ mensajeError }}
+
+        </div>
+
+
+        <!-- BOTONES -->
+
+        <div class="botones">
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="formulario.invalid">
+
+            <mat-icon>save</mat-icon>
+
+            GRABAR
+
+          </button>
+
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="cancelar()">
+
+            <mat-icon>close</mat-icon>
+
+            CANCELAR
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

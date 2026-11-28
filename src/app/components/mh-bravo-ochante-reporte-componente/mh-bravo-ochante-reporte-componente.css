@@ -1,0 +1,36 @@
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.resumen {
+  margin: 20px 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.resumen h1 {
+  color: #3f51b5;
+  font-size: 38px;
+}
+
+.reportes {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  padding: 20px;
+}
+
+.grafico {
+  position: relative;
+  height: 320px;
+}
+
+h3 {
+  text-align: center;
+}
