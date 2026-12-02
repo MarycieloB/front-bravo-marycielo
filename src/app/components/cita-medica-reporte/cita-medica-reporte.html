@@ -1,0 +1,78 @@
+<div class="contenedor">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Reportes de Citas Médicas</h1>
+
+      <p>
+        Visualice la distribución de citas médicas
+        por tipo y estado.
+      </p>
+    </div>
+
+    <button mat-flat-button
+            (click)="cargarReportes()"
+            [disabled]="cargando()">
+
+      {{ cargando() ? 'Cargando...' : 'Actualizar reportes' }}
+
+    </button>
+
+  </div>
+
+  @if (error()) {
+    <div class="mensaje-error">
+      {{ error() }}
+    </div>
+  }
+
+  @if (cargando()) {
+    <div class="aviso">
+      Cargando información de los reportes...
+    </div>
+  }
+
+  <div class="indicador">
+
+    <span>Total de citas médicas</span>
+
+    <strong>{{ totalCitas() }}</strong>
+
+    <small>Citas registradas en el sistema</small>
+
+  </div>
+
+  <div class="graficos">
+
+    <section class="tarjeta">
+
+      <h2>Citas por tipo</h2>
+
+      <p>
+        Cantidad de citas agrupadas por su tipo.
+      </p>
+
+      <div class="grafico">
+        <canvas #graficoTipo></canvas>
+      </div>
+
+    </section>
+
+    <section class="tarjeta">
+
+      <h2>Citas por estado</h2>
+
+      <p>
+        Distribución de citas según su estado.
+      </p>
+
+      <div class="grafico">
+        <canvas #graficoEstado></canvas>
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

@@ -1,0 +1,161 @@
+:host {
+  display: block;
+}
+
+.contenedor {
+  max-width: 1400px;
+  margin: 35px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.encabezado {
+  margin-bottom: 28px;
+}
+
+.encabezado h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #3730a3;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 20px;
+  align-items: start;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.botones button {
+  min-width: 100px;
+}
+
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.resumen h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #3730a3;
+  margin: 0;
+}
+
+.contador {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+th {
+  background: #4338a0;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #334155;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+.etiqueta {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 6px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mensaje-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.aviso {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.sin-resultados {
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 35px;
+}
+
+@media (max-width: 850px) {
+
+  .contenedor {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .botones {
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+}

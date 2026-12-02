@@ -1,24 +1,69 @@
-.menu {
+.cabecera-sistema {
+  background: #312e81;
+  color: white;
+  padding: 18px 25px;
+  text-align: center;
+}
+
+.cabecera-sistema h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.navegacion-modulos {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 30px;
-  background-color: #3f51b5;
-  padding: 20px;
+  gap: 16px;
+  padding: 12px;
+  background: #4338a0;
 }
 
-.menu a {
-  color: white;
-  font-weight: bold;
-  text-decoration: none;
+.menu.modulo-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.menu a:hover {
-  background-color: #ffffff25;
-  border-radius: 5px;
+.nombre-modulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  padding: 8px 12px;
 }
 
-.activo {
-  border-bottom: 3px solid white;
+.modulo-menu a {
+  color: #e0e7ff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.modulo-menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.modulo-menu a.activo {
+  background: #ffffff;
+  color: #3730a3;
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+
+  .navegacion-modulos {
+    flex-direction: column;
+  }
+
+  .nombre-modulo {
+    width: 100%;
+    text-align: center;
+  }
 }

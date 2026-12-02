@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+  margin-bottom: 28px;
+}
+
+.encabezado h1 {
+  color: #3730a3;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.encabezado p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* FORMULARIO */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+/* CALENDARIO */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+/* CAMPO DE HORA */
+
+.campo-hora {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* BORDE UNIFICADO */
+
+.hora-unificada {
+  border: 1px solid #79747e;
+  border-radius: 5px;
+  margin: -7px 0 0;
+  padding: 3px 14px 10px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.hora-unificada legend {
+  font-size: 12px;
+  color: #475569;
+  padding: 0 5px;
+}
+
+.hora-unificada:hover {
+  border-color: #334155;
+}
+
+.hora-unificada:focus-within {
+  border-color: #4338ca;
+  box-shadow: inset 0 0 0 1px #4338ca;
+}
+
+.hora-unificada:focus-within legend {
+  color: #4338ca;
+}
+
+/* HORA, MINUTOS Y PERIODO EN UNA LINEA */
+
+.hora-interna {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 32px;
+}
+
+.hora-interna select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
+  color: #334155;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  padding: 4px;
+}
+
+.hora-interna select:hover {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.hora-interna select:focus-visible {
+  outline: 2px solid #6366f1;
+  border-radius: 4px;
+}
+
+.separador {
+  font-size: 20px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.icono-hora {
+  color: #475569;
+  flex-shrink: 0;
+  margin-left: 5px;
+}
+
+/* INGRESO MANUAL */
+
+.opcion-hora {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.opcion-hora input {
+  width: 15px;
+  height: 15px;
+  accent-color: #4338ca;
+  cursor: pointer;
+}
+
+/* VALIDACIONES */
+
+.hora-invalida {
+  border-color: #ba1a1a;
+}
+
+.hora-invalida legend {
+  color: #ba1a1a;
+}
+
+.error-hora {
+  color: #ba1a1a;
+  font-size: 12px;
+  padding: 4px 16px;
+}
+
+/* BOTONES */
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.botones button {
+  min-width: 130px;
+}
+
+/* MENSAJES */
+
+.mensaje-exito {
+  background: #dcfce7;
+  color: #166534;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.mensaje-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.aviso {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 700px) {
+
+  .contenedor {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .botones {
+    flex-wrap: wrap;
+  }
+
+}

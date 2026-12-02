@@ -1,0 +1,371 @@
+<div class="contenedor">
+
+  <div class="encabezado">
+
+    <h1>Registrar Cita Médica</h1>
+
+    <p>
+      Complete los datos para registrar una nueva cita médica.
+    </p>
+
+  </div>
+
+  @if (cargando()) {
+
+    <div class="aviso">
+      Cargando información del sistema...
+    </div>
+
+  }
+
+  @if (mensaje()) {
+
+    <div class="mensaje-exito">
+      {{ mensaje() }}
+    </div>
+
+  }
+
+  @if (error()) {
+
+    <div class="mensaje-error">
+      {{ error() }}
+    </div>
+
+    @if (!combosListos() && !cargando()) {
+
+      <button mat-stroked-button
+              type="button"
+              (click)="cargarCombos()">
+        Reintentar
+      </button>
+
+    }
+
+  }
+
+  <form [formGroup]="formulario"
+        (ngSubmit)="registrar()">
+
+    <div class="form-grid">
+
+      <!-- PACIENTE -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Paciente</mat-label>
+
+        <mat-select formControlName="idPaciente">
+
+          @for (p of pacientes(); track p.idUsuario) {
+
+            <mat-option [value]="p.idUsuario">
+              {{ p.nombreCompleto }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+        <mat-error>Seleccione un paciente.</mat-error>
+
+      </mat-form-field>
+
+      <!-- DOCTOR -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Doctor</mat-label>
+
+        <mat-select formControlName="idDoctor">
+
+          @for (d of doctores(); track d.idUsuario) {
+
+            <mat-option [value]="d.idUsuario">
+              {{ d.nombreCompleto }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+        <mat-error>Seleccione un doctor.</mat-error>
+
+      </mat-form-field>
+
+      <!-- TIPO DE CITA -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Tipo de cita</mat-label>
+
+        <mat-select formControlName="idTipoCita">
+
+          @for (t of tiposCita(); track t.idDataCatalogo) {
+
+            <mat-option [value]="t.idDataCatalogo">
+              {{ t.descripcion }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+        <mat-error>Seleccione el tipo de cita.</mat-error>
+
+      </mat-form-field>
+
+      <!-- ESTADO DE LA CITA -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Estado de la cita</mat-label>
+
+        <mat-select formControlName="idEstadoCita">
+
+          @for (e of estadosCita(); track e.idDataCatalogo) {
+
+            <mat-option [value]="e.idDataCatalogo">
+              {{ e.descripcion }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+        <mat-error>Seleccione el estado de la cita.</mat-error>
+
+      </mat-form-field>
+
+      <!-- FECHA DE CITA -->
+
+      <mat-form-field appearance="outline"
+                      floatLabel="always">
+
+        <mat-label>Fecha de cita</mat-label>
+
+        <input matInput
+               #fechaInput
+               type="date"
+               formControlName="fechaCita">
+
+        <button mat-icon-button
+                matSuffix
+                type="button"
+                aria-label="Abrir calendario"
+                title="Abrir calendario"
+                (click)="abrirCalendario(fechaInput)">
+
+          <svg width="22"
+               height="22"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <rect x="3"
+                  y="5"
+                  width="18"
+                  height="16"
+                  rx="2">
+            </rect>
+
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+
+          </svg>
+
+        </button>
+
+        <mat-error>Seleccione una fecha válida.</mat-error>
+
+      </mat-form-field>
+
+      <!-- HORA DE CITA -->
+
+      <div class="campo-hora">
+
+        @if (!horaManual()) {
+
+          <fieldset class="hora-unificada"
+                    [class.hora-invalida]="
+                      formulario.controls.horaCita.touched &&
+                      formulario.controls.horaCita.invalid
+                    ">
+
+            <legend>Hora de cita *</legend>
+
+            <div class="hora-interna">
+
+              <!-- HORA -->
+
+              <select
+                aria-label="Hora"
+                [value]="horaSeleccionada"
+                (change)="actualizarHora(
+                  'hora',
+                  $any($event.target).value
+                )">
+
+                <option value="" disabled>HH</option>
+
+                @for (hora of horas; track hora) {
+
+                  <option [value]="hora">
+                    {{ hora }}
+                  </option>
+
+                }
+
+              </select>
+
+              <span class="separador">:</span>
+
+              <!-- MINUTOS -->
+
+              <select
+                aria-label="Minutos"
+                [value]="minutoSeleccionado"
+                (change)="actualizarHora(
+                  'minuto',
+                  $any($event.target).value
+                )">
+
+                <option value="" disabled>MM</option>
+
+                @for (minuto of minutos; track minuto) {
+
+                  <option [value]="minuto">
+                    {{ minuto }}
+                  </option>
+
+                }
+
+              </select>
+
+              <!-- AM / PM -->
+
+              <select
+                aria-label="Periodo"
+                [value]="periodoSeleccionado"
+                (change)="actualizarHora(
+                  'periodo',
+                  $any($event.target).value
+                )">
+
+                <option value="" disabled>AM/PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+
+              </select>
+
+              <!-- ICONO DEL RELOJ -->
+
+              <svg class="icono-hora"
+                   width="22"
+                   height="22"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="1.7"
+                   aria-hidden="true">
+
+                <circle cx="12" cy="12" r="9"></circle>
+
+                <path d="M12 7v5l3 2"></path>
+
+              </svg>
+
+            </div>
+
+          </fieldset>
+
+          @if (
+            formulario.controls.horaCita.touched &&
+            formulario.controls.horaCita.invalid
+          ) {
+
+            <small class="error-hora">
+              Seleccione una hora válida.
+            </small>
+
+          }
+
+        } @else {
+
+          <mat-form-field appearance="outline"
+                          floatLabel="always">
+
+            <mat-label>Hora de cita</mat-label>
+
+            <input matInput
+                   type="time"
+                   formControlName="horaCita">
+
+            <mat-error>Ingrese una hora válida.</mat-error>
+
+          </mat-form-field>
+
+        }
+
+        <!-- OPCION DE INGRESO MANUAL -->
+
+        <label class="opcion-hora">
+
+          <input type="checkbox"
+                 [checked]="horaManual()"
+                 (change)="horaManual.set(!horaManual())">
+
+          Ingresar hora manualmente
+
+        </label>
+
+      </div>
+
+      <!-- MOTIVO DE CONSULTA -->
+
+      <mat-form-field appearance="outline"
+                      class="campo-completo">
+
+        <mat-label>Motivo de consulta</mat-label>
+
+        <textarea matInput
+                  rows="4"
+                  formControlName="motivoConsulta"
+                  placeholder="Ingrese el motivo de consulta">
+        </textarea>
+
+        <mat-error>Ingrese el motivo de consulta.</mat-error>
+
+      </mat-form-field>
+
+    </div>
+
+    <!-- BOTONES -->
+
+    <div class="botones">
+
+      <button mat-stroked-button
+              type="button"
+              [disabled]="guardando()"
+              (click)="limpiar()">
+
+        Limpiar
+
+      </button>
+
+      <button mat-flat-button
+              type="submit"
+              [disabled]="guardando() || !combosListos()">
+
+        {{ guardando() ? 'Registrando...' : 'Registrar cita' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
