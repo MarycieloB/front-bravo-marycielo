@@ -1,20 +1,59 @@
-<nav class="menu">
+<header class="cabecera-sistema">
+  <h1>Sistema Médico</h1>
+</header>
 
-  <a routerLink="/bravo/registrar"
-     routerLinkActive="activo">
-    Registrar
-  </a>
+<div class="navegacion-modulos">
 
-  <a routerLink="/bravo/consulta"
-     routerLinkActive="activo">
-    Consultar
-  </a>
+  <!-- MODULO ESPECIALIDAD MEDICA -->
 
-  <a routerLink="/bravo/reporte"
-     routerLinkActive="activo">
-    Reportes
-  </a>
+  <nav class="menu modulo-menu">
 
-</nav>
+    <span class="nombre-modulo">
+      Especialidad Médica
+    </span>
+
+    <a routerLink="/bravo/registrar"
+       routerLinkActive="activo">
+      Registrar
+    </a>
+
+    <a routerLink="/bravo/consulta"
+       routerLinkActive="activo">
+      Consultar
+    </a>
+
+    <a routerLink="/bravo/reporte"
+       routerLinkActive="activo">
+      Reportes
+    </a>
+
+  </nav>
+
+  <!-- MODULO CITA MEDICA -->
+
+  <nav class="menu modulo-menu">
+
+    <span class="nombre-modulo">
+      Cita Médica
+    </span>
+
+    <a routerLink="/cordero/registrar"
+       routerLinkActive="activo">
+      Registrar
+    </a>
+
+    <a routerLink="/cordero/consulta"
+       routerLinkActive="activo">
+      Consultar
+    </a>
+
+    <a routerLink="/cordero/reporte"
+       routerLinkActive="activo">
+      Reportes
+    </a>
+
+  </nav>
+
+</div>
 
 <router-outlet></router-outlet>

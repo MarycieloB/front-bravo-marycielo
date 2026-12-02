@@ -1,0 +1,181 @@
+<div class="contenedor">
+
+  <div class="encabezado">
+
+    <h1>Consultar Citas Médicas</h1>
+
+    <p>
+      Consulte las citas registradas utilizando
+      los filtros disponibles.
+    </p>
+
+  </div>
+
+  @if (errorDoctores()) {
+    <div class="mensaje-error">
+      {{ errorDoctores() }}
+    </div>
+  }
+
+  <form [formGroup]="formulario"
+        (ngSubmit)="consultar()">
+
+    <div class="filtros">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Doctor</mat-label>
+
+        <mat-select formControlName="idDoctor">
+
+          <mat-option [value]="null">
+            Todos los doctores
+          </mat-option>
+
+          @for (d of doctores(); track d.idUsuario) {
+
+            <mat-option [value]="d.idUsuario">
+              {{ d.nombreCompleto }}
+            </mat-option>
+
+          }
+
+        </mat-select>
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Fecha de cita</mat-label>
+
+        <input matInput
+               type="date"
+               formControlName="fechaCita">
+
+      </mat-form-field>
+
+      <div class="botones">
+
+        <button mat-flat-button
+                type="submit"
+                [disabled]="cargando()">
+
+          {{ cargando() ? 'Buscando...' : 'Consultar' }}
+
+        </button>
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="cargando()"
+                (click)="limpiar()">
+
+          Limpiar
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </form>
+
+  @if (error()) {
+
+    <div class="mensaje-error">
+      {{ error() }}
+    </div>
+
+  }
+
+  @if (cargando()) {
+
+    <div class="aviso">
+      Cargando citas médicas...
+    </div>
+
+  }
+
+  @if (consultaRealizada()) {
+
+    <div class="resumen">
+
+      <h2>Resultados de la consulta</h2>
+
+      <span class="contador">
+        {{ citas().length }} registros encontrados
+      </span>
+
+    </div>
+
+    @if (citas().length > 0) {
+
+      <div class="tabla-contenedor">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Paciente</th>
+              <th>Doctor</th>
+              <th>Tipo de cita</th>
+              <th>Estado de cita</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Motivo</th>
+              <th>Estado del registro</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (c of citas(); track c.idCita) {
+
+              <tr>
+
+                <td>{{ c.idCita }}</td>
+
+                <td>{{ c.paciente }}</td>
+
+                <td>{{ c.doctor }}</td>
+
+                <td>{{ c.tipoCita }}</td>
+
+                <td>
+                  <span class="etiqueta">
+                    {{ c.estadoCita }}
+                  </span>
+                </td>
+
+                <td>
+                  {{ c.fechaCita | date:'dd/MM/yyyy' }}
+                </td>
+
+                <td>{{ c.horaCita }}</td>
+
+                <td>{{ c.motivoConsulta }}</td>
+
+                <td>{{ c.estado }}</td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    } @else {
+
+      <div class="sin-resultados">
+        No se encontraron citas médicas con
+        los criterios seleccionados.
+      </div>
+
+    }
+
+  }
+
+</div>
